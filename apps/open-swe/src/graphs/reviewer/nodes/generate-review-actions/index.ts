@@ -189,11 +189,13 @@ function createToolsAndPrompt(
 
   return {
     providerTools: {
+      minimax: nonAnthropicTools,
       anthropic: anthropicTools,
       openai: nonAnthropicTools,
       "google-genai": nonAnthropicTools,
     },
     providerMessages: {
+      minimax: nonAnthropicMessages,
       anthropic: anthropicMessages,
       openai: nonAnthropicMessages,
       "google-genai": nonAnthropicMessages,

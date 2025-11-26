@@ -89,8 +89,15 @@ export function useGitHubInstallations(): UseGitHubInstallationsReturn {
       const response = await fetch("/api/github/installations");
 
       if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || `HTTP ${response.status}`);
+        if (response.status === 403) {
+          console.warn("Installation check failed with 403 - likely not installed");
+          setError("GitHub App is not installed on your account.");
+        } else {
+          console.warn("Installation API call failed:", response.status);
+          setError(`Failed to fetch installations: ${response.statusText}`);
+        }
+        setInstallations([]);
+        return;
       }
 
       const data: GitHubInstallationsResponse = await response.json();
@@ -104,6 +111,7 @@ export function useGitHubInstallations(): UseGitHubInstallationsReturn {
       const currentId = getCurrentInstallationId();
       setCurrentInstallationId(currentId);
     } catch (err) {
+      console.error("Error fetching installations:", err);
       const errorMessage =
         err instanceof Error ? err.message : "Failed to fetch installations";
       setError(errorMessage);
@@ -181,8 +189,8 @@ export function useGitHubInstallations(): UseGitHubInstallationsReturn {
   // Find current installation object
   const currentInstallation = currentInstallationId
     ? installations.find(
-        (installation) => installation.id.toString() === currentInstallationId,
-      ) || null
+      (installation) => installation.id.toString() === currentInstallationId,
+    ) || null
     : null;
 
   return {

@@ -26,7 +26,7 @@ export async function GET(request: NextRequest) {
     // Fetch installations from GitHub API
     const response = await fetch("https://api.github.com/user/installations", {
       headers: {
-        Authorization: `${tokenData.token_type} ${tokenData.access_token}`,
+        Authorization: `Bearer ${tokenData.access_token}`,
         Accept: "application/vnd.github.v3+json",
         "User-Agent": "OpenSWE-Agent",
       },

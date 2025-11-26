@@ -44,11 +44,11 @@ function AuthStatusContent() {
   ]);
 
   useEffect(() => {
-    if (githubToken) {
+    if (githubToken && hasGitHubAppInstalled && !isCheckingAppInstallation) {
       console.log("redirecting to chat");
       router.push("/chat");
     }
-  }, [githubToken]);
+  }, [githubToken, hasGitHubAppInstalled, isCheckingAppInstallation]);
 
   const checkAuthStatus = async () => {
     try {

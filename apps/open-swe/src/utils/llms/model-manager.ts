@@ -44,6 +44,7 @@ export enum CircuitState {
 }
 
 export const PROVIDER_FALLBACK_ORDER = [
+  "minimax",
   "openai",
   "anthropic",
   "google-genai",
@@ -76,6 +77,8 @@ const providerToApiKey = (
   apiKeys: Record<string, string>,
 ): string => {
   switch (providerName) {
+    case "minimax":
+      return apiKeys.minimaxApiKey;
     case "openai":
       return apiKeys.openaiApiKey;
     case "anthropic":
@@ -378,6 +381,13 @@ export class ModelManager {
     task: LLMTask,
   ): ModelLoadConfig | null {
     const defaultModels: Record<Provider, Record<LLMTask, string>> = {
+      minimax: {
+        [LLMTask.PLANNER]: "minimax-m2",
+        [LLMTask.PROGRAMMER]: "minimax-m2",
+        [LLMTask.REVIEWER]: "minimax-m2",
+        [LLMTask.ROUTER]: "minimax-m2",
+        [LLMTask.SUMMARIZER]: "minimax-m2",
+      },
       anthropic: {
         [LLMTask.PLANNER]: "claude-opus-4-5",
         [LLMTask.PROGRAMMER]: "claude-opus-4-5",

@@ -116,6 +116,13 @@ export function useGitHubApp(): UseGitHubAppReturn {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  // Sync loading state
+  useEffect(() => {
+    if (installationsLoading) {
+      setIsLoading(true);
+    }
+  }, [installationsLoading]);
+
   // Repository state and pagination
   const [repositories, setRepositories] = useState<Repository[]>([]);
   const [repositoriesPage, setRepositoriesPage] = useState(1);
@@ -226,7 +233,8 @@ export function useGitHubApp(): UseGitHubAppReturn {
           setIsInstalled(false);
         }
       }
-    } catch {
+    } catch (err) {
+      console.error("Error checking installation:", err);
       setError("Failed to check GitHub App installation status");
       setIsInstalled(false);
     } finally {
@@ -470,10 +478,10 @@ export function useGitHubApp(): UseGitHubAppReturn {
   // Get the default branch for the currently selected repository
   const defaultBranch = selectedRepository
     ? repositories.find(
-        (repo) =>
-          repo.full_name ===
-          `${selectedRepository.owner}/${selectedRepository.repo}`,
-      )?.default_branch || null
+      (repo) =>
+        repo.full_name ===
+        `${selectedRepository.owner}/${selectedRepository.repo}`,
+    )?.default_branch || null
     : null;
 
   return {

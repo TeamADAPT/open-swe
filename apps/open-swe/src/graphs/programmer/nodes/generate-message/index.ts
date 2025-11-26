@@ -281,11 +281,13 @@ async function createToolsAndPrompt(
 
   return {
     providerTools: {
+      minimax: nonAnthropicModelTools,
       anthropic: anthropicModelTools,
       openai: nonAnthropicModelTools,
       "google-genai": nonAnthropicModelTools,
     },
     providerMessages: {
+      minimax: nonAnthropicMessages,
       anthropic: anthropicMessages,
       openai: nonAnthropicMessages,
       "google-genai": nonAnthropicMessages,
